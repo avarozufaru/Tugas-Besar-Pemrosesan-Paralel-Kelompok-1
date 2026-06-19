@@ -5,7 +5,7 @@
 [![MPI](https://img.shields.io/badge/MPI-mpi4py-orange.svg)](https://mpi4py.readthedocs.io/)
 [![License](https://img.shields.io/badge/License-Academic-green.svg)](#lisensi)
 
-Repositori ini berisi implementasi dan analisis komparatif performa algoritma **Term Frequency–Inverse Document Frequency (TF-IDF)** menggunakan arsitektur **serial** dan **komputasi paralel berbasis Message Passing Interface (MPI)** melalui pustaka `mpi4py` dengan pola **master-worker**. Proyek ini merupakan Tugas Besar mata kuliah Pemrosesan Paralel, Program Studi Teknik Informatika, Universitas Mataram, dan telah dikembangkan lebih lanjut menjadi artikel ilmiah yang dipresentasikan pada **SENIFORMA 2026 (Seminar Nasional Informatika Universitas Mataram)**.
+Repositori ini berisi implementasi dan analisis komparatif performa algoritma **Term Frequency–Inverse Document Frequency (TF-IDF)** menggunakan arsitektur **serial** dan **komputasi paralel berbasis Message Passing Interface (MPI)** melalui pustaka `mpi4py` dengan pola **master-worker**. Proyek ini merupakan Tugas Besar mata kuliah Pemrosesan Paralel, Program Studi Teknik Informatika, Universitas Mataram.
 
 ---
 
@@ -48,7 +48,7 @@ Pengujian dilakukan pada korpus berbasis data spam dengan lima ukuran dokumen (1
 
 **Program Studi Teknik Informatika, Universitas Mataram**
 
-*Dosen Pengampu: Heri Wijayanto, S.T., M.T., Ph.D.*
+Dosen Pengampu: **Heri Wijayanto, S.T., M.T., Ph.D.**
 
 ---
 
@@ -58,10 +58,10 @@ Seluruh berkas pendukung hasil pengerjaan Tugas Besar Pemrosesan Paralel TF-IDF 
 
 | Berkas | Tautan |
 | :--- | :--- |
-| 📄 Artikel (*Paper*) Ilmiah | [Buka di Google Drive](https://drive.google.com/drive/folders/1ZYN23Y4wpE-0UZHbn9nTlRF-3_P9l6X2?usp=sharing) |
-| 📘 Laporan Akhir Tugas Besar | [Buka di Google Drive](https://drive.google.com/drive/folders/1ksqNPF0FfDPYvzNtmlz8icfrvOMmexGi?usp=sharing) |
-| 📊 Slide Presentasi (PowerPoint) | [Buka di Google Drive](https://drive.google.com/drive/folders/1wNna--Xk8n0rPqRaME0Jxju93tTAgawB?usp=sharing) |
-| 🎬 Video Presentasi | [Buka di Google Drive](https://drive.google.com/drive/folders/1E0TZe4gLhHsff5AYCZrj1ihJz7mWj3QY?usp=sharing) |
+| Artikel (*Paper*) Ilmiah | [Buka di Google Drive](https://drive.google.com/drive/folders/1ZYN23Y4wpE-0UZHbn9nTlRF-3_P9l6X2?usp=sharing) |
+| Laporan Akhir Tugas Besar | [Buka di Google Drive](https://drive.google.com/drive/folders/1ksqNPF0FfDPYvzNtmlz8icfrvOMmexGi?usp=sharing) |
+| Slide Presentasi (PowerPoint) | [Buka di Google Drive](https://drive.google.com/drive/folders/1wNna--Xk8n0rPqRaME0Jxju93tTAgawB?usp=sharing) |
+| Video Presentasi | [Buka di Google Drive](https://drive.google.com/drive/folders/1E0TZe4gLhHsff5AYCZrj1ihJz7mWj3QY?usp=sharing) |
 
 ---
 
