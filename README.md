@@ -4,7 +4,7 @@ Repositori ini berisi implementasi dan analisis komparatif performa algoritma **
 
 ---
 
-## 👥 Anggota Kelompok
+## 👥 Anggota Kelompok 1
 
 Berikut adalah susunan anggota kelompok:
 
@@ -20,10 +20,10 @@ Berikut adalah susunan anggota kelompok:
 
 ## 📂 Tautan Dokumen Utama
 
-Seluruh berkas pendukung hasil pengerjaan Tugas Besar ini dapat diakses secara langsung melalui tautan Google Drive di bawah ini:
+Seluruh berkas pendukung hasil pengerjaan **Tugas Besar Pemrosesan Paralel TF-IDF** dari **Kelompok 1** ini dapat diakses secara langsung melalui tautan Google Drive di bawah ini:
 
-* **Link Paper Artikel Ilmiah:** [Klik di sini](https://drive.google.com/drive/folders/1ZYN23Y4wpE-0UZHbn9nTlRF-3_P9l6X2?usp=sharing)
-* **Laporan Akhir Tugas Besar:** [Klik di sini](https://drive.google.com/drive/folders/1ksqNPF0FfDPYvzNtmlz8icfrvOMmexGi?usp=sharing)
+* **Link Artikel (*Paper*) Tugas Besar Pemrosesan Paralel TF-IDF:** [Klik di sini](https://drive.google.com/drive/folders/1ZYN23Y4wpE-0UZHbn9nTlRF-3_P9l6X2?usp=sharing)
+* **Laporan Akhir Tugas Besar Pemrosesan Paralel TF-IDF:** [Klik di sini](https://drive.google.com/drive/folders/1ksqNPF0FfDPYvzNtmlz8icfrvOMmexGi?usp=sharing)
 * **Slide Presentasi (*Power Point*):** [Klik di sini](https://drive.google.com/drive/folders/1wNna--Xk8n0rPqRaME0Jxju93tTAgawB?usp=sharing)
 * **Video Presentasi:** [Klik di sini](https://drive.google.com/drive/folders/1E0TZe4gLhHsff5AYCZrj1ihJz7mWj3QY?usp=sharing)
 
