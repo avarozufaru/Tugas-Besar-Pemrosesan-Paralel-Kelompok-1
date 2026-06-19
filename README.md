@@ -30,7 +30,7 @@ Repositori ini berisi implementasi dan analisis komparatif performa algoritma **
 
 Pertumbuhan data teks tidak terstruktur yang sangat pesat menuntut metode ekstraksi fitur yang cepat dan terukur. Namun, algoritma TF-IDF pada arsitektur serial menghadapi *bottleneck* eksekusi berurutan yang membatasi skalabilitasnya pada korpus berukuran besar. Penelitian ini merancang dan mengimplementasikan TF-IDF paralel berbasis **MPI** melalui `mpi4py` dengan pola *master-worker*, lalu membandingkan kinerjanya terhadap eksekusi serial untuk menemukan konfigurasi proses paling optimal pada berbagai skala data.
 
-Pengujian dilakukan pada korpus berbasis data spam dengan lima ukuran dokumen (10.000–100.000) dan delapan konfigurasi proses **P ∈ {1, 2, 4, 6, 8, 12, 16, 24}**, masing-masing diulang lima kali untuk memperoleh rata-rata waktu eksekusi, *speedup*, dan efisiensi. Hasil menunjukkan bahwa konfigurasi dua proses secara konsisten kurang efektif—bahkan lebih lambat dibanding eksekusi serial pada tiga dari lima skala data—akibat beban komunikasi kamus *document frequency* yang tidak berkurang proporsional terhadap jumlah proses. Konfigurasi optimal bergeser seiring pertumbuhan data: dari **P=12** pada 10.000 dokumen (*speedup* tertinggi **2,60×**), ke **P=16** pada 25.000 dan 50.000 dokumen, hingga **P=24** pada 75.000 dan 100.000 dokumen (*speedup* stabil **1,73×–1,78×**). Efisiensi sistem menurun secara monoton, sejalan dengan **Hukum Amdahl**.
+Pengujian dilakukan pada korpus berbasis data spam dengan lima ukuran dokumen (10.000–100.000) dan delapan konfigurasi proses **P ∈ {1, 2, 4, 6, 8, 12, 16, 24}**, masing-masing diulang lima kali untuk memperoleh rata-rata waktu eksekusi, *speedup*, dan efisiensi. Hasil menunjukkan bahwa konfigurasi dua proses secara konsisten kurang efektif bahkan lebih lambat dibanding eksekusi serial pada tiga dari lima skala data akibat beban komunikasi kamus *document frequency* yang tidak berkurang proporsional terhadap jumlah proses. Konfigurasi optimal bergeser seiring pertumbuhan data: dari **P=12** pada 10.000 dokumen (*speedup* tertinggi **2,60×**), ke **P=16** pada 25.000 dan 50.000 dokumen, hingga **P=24** pada 75.000 dan 100.000 dokumen (*speedup* stabil **1,73×–1,78×**). Efisiensi sistem menurun secara monoton, sejalan dengan **Hukum Amdahl**.
 
 > **Kata kunci:** Komputasi Paralel; Message Passing Interface; Skalabilitas; TF-IDF.
 
@@ -47,6 +47,7 @@ Pengujian dilakukan pada korpus berbasis data spam dengan lima ukuran dokumen (1
 | 5 | Arya Desyahranie | F1D022114 |
 
 **Program Studi Teknik Informatika, Universitas Mataram**
+
 *Dosen Pengampu: Heri Wijayanto, S.T., M.T., Ph.D.*
 
 ---
@@ -66,11 +67,11 @@ Seluruh berkas pendukung hasil pengerjaan Tugas Besar Pemrosesan Paralel TF-IDF 
 
 ## Latar Belakang
 
-Pertumbuhan eksponensial data digital tidak terstruktur—mulai dari ulasan e-commerce, percakapan media sosial, hingga dokumen akademik—menuntut metode transformasi teks menjadi representasi numerik yang efisien. **TF-IDF** tetap menjadi metode pembobotan fitur yang andal karena kesederhanaan logikanya dan kemampuan interpretasinya, meskipun era saat ini didominasi model *deep learning* dan *transformer*.
+Pertumbuhan eksponensial data digital tidak terstruktur mulai dari ulasan *e-commerce*, percakapan media sosial, hingga dokumen akademik menuntut metode transformasi teks menjadi representasi numerik yang efisien. **TF-IDF** tetap menjadi metode pembobotan fitur yang andal karena kesederhanaan logikanya dan kemampuan interpretasinya, meskipun era saat ini didominasi model *deep learning* dan *transformer*.
 
-Masalahnya, implementasi TF-IDF secara serial mengalami **kemacetan eksekusi berurutan (*serial bottleneck*)**: seluruh tahapan pemrosesan—pembacaan berkas, prapemrosesan teks, penghitungan frekuensi kata, hingga agregasi global—dieksekusi oleh satu inti pemrosesan secara linear. Pada dataset berskala besar, pendekatan ini menciptakan inefisiensi fatal terhadap skalabilitas sistem analitik, layaknya jam pasir yang tersumbat di bagian lehernya.
+Masalahnya, implementasi TF-IDF secara serial mengalami **kemacetan eksekusi berurutan (*serial bottleneck*)**: seluruh tahapan pemrosesan pembacaan berkas, prapemrosesan teks, penghitungan frekuensi kata, hingga agregasi global dieksekusi oleh satu inti pemrosesan secara linear. Pada dataset berskala besar, pendekatan ini menciptakan inefisiensi fatal terhadap skalabilitas sistem analitik, layaknya jam pasir yang tersumbat di bagian lehernya.
 
-**Message Passing Interface (MPI)** hadir sebagai solusi dengan mendistribusikan beban komputasi ke berbagai unit pemrosesan secara simultan melalui pola **master-worker**: proses *root* (manajer) menyebarkan (*scatter*) potongan data ke seluruh *worker*, setiap *worker* menghitung TF lokal secara serentak, kemudian *root* mengumpulkan (*gather*) dan menyiarkan (*broadcast*) hasil agregat global. Pendekatan ini efektif, namun memperkenalkan *trade-off* baru berupa **overhead komunikasi jaringan**—fenomena yang dalam riset ini disebut sebagai **paradoks granularitas halus**: penambahan jumlah proses tidak selalu berbanding lurus dengan peningkatan kecepatan, karena pada titik tertentu biaya koordinasi antarproses justru melampaui waktu yang dihemat dari komputasi paralel itu sendiri.
+**Message Passing Interface (MPI)** hadir sebagai solusi dengan mendistribusikan beban komputasi ke berbagai unit pemrosesan secara simultan melalui pola **master-worker**: proses *root* (manajer) menyebarkan (*scatter*) potongan data ke seluruh *worker*, setiap *worker* menghitung TF lokal secara serentak, kemudian *root* mengumpulkan (*gather*) dan menyiarkan (*broadcast*) hasil agregat global. Pendekatan ini efektif, namun memperkenalkan *trade-off* baru berupa **overhead komunikasi jaringan** fenomena yang dalam riset ini disebut sebagai **paradoks granularitas halus** atau penambahan jumlah proses tidak selalu berbanding lurus dengan peningkatan kecepatan, karena pada titik tertentu biaya koordinasi antarproses justru melampaui waktu yang dihemat dari komputasi paralel itu sendiri.
 
 ### Tujuan Penelitian
 1. Merancang dan mengimplementasikan algoritma TF-IDF secara utuh untuk representasi numerik dataset teks.
@@ -110,14 +111,14 @@ TF-IDF(t, d) = TF(t, d) × IDF(t)
 
 Implementasi paralel memanfaatkan fungsi kolektif `mpi4py` (`scatter`, `gather`, `bcast`) dengan pola **master-worker**:
 
-1. **Scatter** — proses *root* memecah korpus dokumen secara berimbang ke seluruh *worker*.
-2. **Local Computation** — setiap *worker* menghitung frekuensi kata (TF) dan kamus *document frequency* lokal secara independen dan simultan.
-3. **Gather** — *root* mengumpulkan seluruh kamus *document frequency* lokal untuk diagregasi menjadi nilai global.
-4. **Broadcast** — *root* menghitung IDF global dan menyiarkannya kembali ke seluruh *worker* untuk finalisasi bobot TF-IDF secara serempak.
+1. **Scatter**: proses *root* memecah korpus dokumen secara berimbang ke seluruh *worker*.
+2. **Local Computation**: setiap *worker* menghitung frekuensi kata (TF) dan kamus *document frequency* lokal secara independen dan simultan.
+3. **Gather**: *root* mengumpulkan seluruh kamus *document frequency* lokal untuk diagregasi menjadi nilai global.
+4. **Broadcast**: *root* menghitung IDF global dan menyiarkannya kembali ke seluruh *worker* untuk finalisasi bobot TF-IDF secara serempak.
 
 ### Dataset & Prapemrosesan
 
-- **Dataset:** korpus berbasis data identifikasi pesan spam (`spam.csv`), dipecah menjadi 5 variasi skala — **10.000, 25.000, 50.000, 75.000, dan 100.000 dokumen**.
+- **Dataset:** korpus berbasis data identifikasi pesan spam (`spam.csv`), dipecah menjadi 5 variasi skala **10.000, 25.000, 50.000, 75.000, dan 100.000 dokumen**.
 - **Prapemrosesan** (ringan/*lightweight*, dilakukan lokal di tiap node):
   - *Case folding* (penyeragaman huruf menjadi *lowercase*)
   - Tokenisasi berbasis spasi (*whitespace tokenization*)
@@ -158,7 +159,7 @@ Implementasi paralel memanfaatkan fungsi kolektif `mpi4py` (`scatter`, `gather`,
 Pengujian dilakukan pada dataset spam dengan 5 variasi ukuran dokumen (10.000–100.000) dan dieksekusi pada konfigurasi P ∈ {1, 2, 4, 6, 8, 12, 16, 24}.
 
 ### 1. Korpus 10.000 Dokumen
-Konfigurasi optimal tercapai pada **P=12** dengan *speedup* tertinggi di seluruh eksperimen, yaitu **2,60×**. Konfigurasi 2 proses justru 13,5% lebih lambat dari serial. Penambahan proses ke P=24 menyebabkan *oversubscription*—setiap proses hanya menanggung ±417 dokumen, terlalu ringan untuk mengimbangi biaya koordinasi antarproses.
+Konfigurasi optimal tercapai pada **P=12** dengan *speedup* tertinggi di seluruh eksperimen, yaitu **2,60×**. Konfigurasi 2 proses justru 13,5% lebih lambat dari serial. Penambahan proses ke P=24 menyebabkan *oversubscription* setiap proses hanya menanggung ±417 dokumen, terlalu ringan untuk mengimbangi biaya koordinasi antarproses.
 
 ![Execution Time vs Process (10000 Dokumen)](graphs/dataset_10000.png)
 
@@ -178,7 +179,7 @@ Kurva terus menurun secara monoton tanpa tanda saturasi hingga konfigurasi akhir
 ![Execution Time vs Process (75000 Dokumen)](graphs/dataset_75000.png)
 
 ### 5. Korpus 100.000 Dokumen
-Performa serial meningkat tajam pada skala data tertinggi. Arsitektur paralel MPI memangkas waktu secara konsisten tanpa tanda *leveling off* hingga P=24, dengan konfigurasi terbaik pada **P=24** (*speedup* **1,76×**)—mengindikasikan potensi keuntungan tambahan pada konfigurasi proses yang lebih tinggi.
+Performa serial meningkat tajam pada skala data tertinggi. Arsitektur paralel MPI memangkas waktu secara konsisten tanpa tanda *leveling off* hingga P=24, dengan konfigurasi terbaik pada **P=24** (*speedup* **1,76×** mengindikasikan potensi keuntungan tambahan pada konfigurasi proses yang lebih tinggi.
 
 ![Execution Time vs Process (100000 Dokumen)](graphs/dataset_100000.png)
 
@@ -186,7 +187,7 @@ Performa serial meningkat tajam pada skala data tertinggi. Arsitektur paralel MP
 
 ![Perbandingan Lintas Skala Data](graphs/summary_all.png)
 
-Garis serial menunjukkan pertumbuhan waktu paling curam dan hampir linear terhadap ukuran data, sementara garis konfigurasi 2 proses bergerak sejajar (bahkan kadang melampaui) garis serial—menunjukkan inefisiensinya secara sistematis. Mulai P=4 ke atas, seluruh konfigurasi paralel konsisten berada di bawah garis serial dengan jarak yang semakin melebar seiring bertambahnya volume data.
+Garis serial menunjukkan pertumbuhan waktu paling curam dan hampir linear terhadap ukuran data, sementara garis konfigurasi 2 proses bergerak sejajar (bahkan kadang melampaui) garis serial menunjukkan inefisiensinya secara sistematis. Mulai P=4 ke atas, seluruh konfigurasi paralel konsisten berada di bawah garis serial dengan jarak yang semakin melebar seiring bertambahnya volume data.
 
 ---
 
@@ -206,9 +207,9 @@ Garis serial menunjukkan pertumbuhan waktu paling curam dan hampir linear terhad
 
 - **Pergeseran konfigurasi optimal mengikuti logika granularitas tugas.** Seiring data bertambah, jumlah proses optimal bergeser dari P=12 → P=16 → P=24, sejalan dengan beban dokumen per proses yang tetap berada pada rasio komputasi-terhadap-komunikasi yang menguntungkan.
 - **Konfigurasi 2 proses secara konsisten tidak efektif.** Dari lima skala yang diuji, P=2 menghasilkan *speedup* di bawah 1,0 pada tiga skala (10.000, 50.000, 100.000 dokumen) karena beban komunikasi kamus *document frequency* tidak menyusut proporsional terhadap pengurangan jumlah proses.
-- **Efisiensi menurun secara monoton** seiring penambahan proses—sejalan dengan prediksi **Hukum Amdahl**, akibat fraksi sekuensial (agregasi kamus global & penyiaran IDF) yang tetap konstan terlepas dari jumlah proses paralel.
+- **Efisiensi menurun secara monoton** seiring penambahan proses sejalan dengan prediksi **Hukum Amdahl**, akibat fraksi sekuensial (agregasi kamus global & penyiaran IDF) yang tetap konstan terlepas dari jumlah proses paralel.
 - **Speedup tertinggi (2,60×) justru terjadi pada dataset terkecil**, karena rasio kosakata-terhadap-dokumen yang lebih rendah membuat biaya komunikasi relatif lebih ringan dibanding beban komputasi lokal.
-- **Belum mencapai titik saturasi sesungguhnya** pada skala 75.000 dan 100.000 dokumen—kurva waktu eksekusi masih menurun hingga P=24, membuka peluang penelitian lanjutan dengan konfigurasi proses yang lebih tinggi.
+- **Belum mencapai titik saturasi sesungguhnya** pada skala 75.000 dan 100.000 dokumen kurva waktu eksekusi masih menurun hingga P=24, membuka peluang penelitian lanjutan dengan konfigurasi proses yang lebih tinggi.
 
 ---
 
@@ -218,20 +219,20 @@ Ikuti langkah-langkah berikut untuk mengunduh, mengonfigurasi *environment*, dan
 
 ### 1. Prasyarat Sistem & Instalasi MPI
 
-#### 🪟 Windows
-1. Unduh **Microsoft MPI (MS-MPI v10.x atau terbaru)** dari situs resmi Microsoft — dua berkas yang diperlukan:
+#### Windows
+1. Unduh **Microsoft MPI (MS-MPI v10.x atau terbaru)** dari situs resmi Microsoft, dua berkas yang diperlukan:
    - `msmpi.msi` (Runtime environment)
    - `msmpisdk.msi` (SDK untuk development)
 2. Instal kedua berkas tersebut seperti aplikasi Windows pada umumnya.
 3. Restart VSCode/terminal agar *Environment Path* MPI terbaca secara global.
 
-#### 🐧 Linux (Ubuntu/Debian)
+#### Linux (Ubuntu/Debian)
 ```bash
 sudo apt update
 sudo apt install openmpi-bin libopenmpi-dev
 ```
 
-#### 🍎 macOS
+#### macOS
 ```bash
 brew install openmpi
 ```
