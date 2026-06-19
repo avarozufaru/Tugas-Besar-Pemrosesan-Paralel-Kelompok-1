@@ -11,18 +11,18 @@ Repositori ini berisi implementasi dan analisis komparatif performa algoritma **
 
 ## Daftar Isi
 
-- [Abstrak](#-abstrak)
-- [Anggota Kelompok](#-anggota-kelompok-1)
-- [Tautan Output Akhir Tugas Besar](#-tautan-output-akhir-tugas-besar)
-- [Latar Belakang](#-latar-belakang)
-- [Metodologi Penelitian](#-metodologi-penelitian)
-- [Struktur Berkas Repositori](#-struktur-berkas-repositori)
-- [Hasil Pengujian & Grafik Performa](#-hasil-pengujian--grafik-performa-execution-time-vs-process)
-- [Rekapitulasi Konfigurasi Optimal](#-rekapitulasi-konfigurasi-optimal)
-- [Temuan Utama](#-temuan-utama)
-- [Panduan Lengkap Menjalankan Program](#-panduan-lengkap-menjalankan-program)
-- [Kesimpulan & Saran](#-kesimpulan--saran)
-- [Ucapan Terima Kasih](#-ucapan-terima-kasih)
+- [Abstrak](#abstrak)
+- [Anggota Kelompok 1](#anggota-kelompok-1)
+- [Tautan Output Akhir Tugas Besar](#tautan-output-akhir-tugas-besar)
+- [Latar Belakang](#latar-belakang)
+- [Metodologi Penelitian](#metodologi-penelitian)
+- [Struktur Berkas Repositori](#struktur-berkas-repositori)
+- [Hasil Pengujian & Grafik Performa](#hasil-pengujian--grafik-performa-execution-time-vs-process)
+- [Rekapitulasi Konfigurasi Optimal](#rekapitulasi-konfigurasi-optimal)
+- [Temuan Utama](#temuan-utama)
+- [Panduan Lengkap Menjalankan Program](#panduan-lengkap-menjalankan-program)
+- [Kesimpulan & Saran](#kesimpulan--saran)
+- [Ucapan Terima Kasih](#ucapan-terima-kasih)
 
 ---
 
