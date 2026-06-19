@@ -3,9 +3,7 @@ import time
 import os
 import sys
 
-# =========================
 # LOAD DATA
-# =========================
 def load_data(filename):
     documents = []
 
@@ -30,9 +28,7 @@ def load_data(filename):
     return documents
 
 
-# =========================
 # PREPROCESSING
-# =========================
 def preprocess(text):
     text = text.lower()
     words = text.split()
@@ -40,9 +36,7 @@ def preprocess(text):
     return words
 
 
-# =========================
 # TERM FREQUENCY
-# =========================
 def compute_tf(doc_words):
     tf = {}
     total_words = len(doc_words)
@@ -57,9 +51,7 @@ def compute_tf(doc_words):
     return tf
 
 
-# =========================
 # DOCUMENT FREQUENCY
-# =========================
 def compute_df(docs_words):
     df = {}
 
@@ -72,9 +64,7 @@ def compute_df(docs_words):
     return df
 
 
-# =========================
 # IDF
-# =========================
 def compute_idf(df, total_docs):
     idf = {}
 
@@ -84,9 +74,7 @@ def compute_idf(df, total_docs):
     return idf
 
 
-# =========================
 # TF-IDF
-# =========================
 def compute_tfidf(tf_list, idf):
     tfidf_list = []
 
@@ -101,9 +89,7 @@ def compute_tfidf(tf_list, idf):
     return tfidf_list
 
 
-# =========================
 # TOP WORDS GLOBAL
-# =========================
 def get_top_words(tfidf_list, top_n=10):
     total_score = {}
 
@@ -120,9 +106,7 @@ def get_top_words(tfidf_list, top_n=10):
     return sorted_words[:top_n]
 
 
-# =========================
 # ANALISIS DETAIL KATA
-# =========================
 def analyze_word(word, docs_words, tf_list, idf, tfidf_list):
 
     print("\n" + "=" * 50)
@@ -205,9 +189,7 @@ def analyze_word(word, docs_words, tf_list, idf, tfidf_list):
     print("- TF-IDF tinggi → kata sangat relevan")
 
 
-# =========================
 # MAIN
-# =========================
 def main(filename, interactive=True):
 
     start_time = time.time()
@@ -237,9 +219,7 @@ def main(filename, interactive=True):
 
     end_time = time.time()
 
-    # =========================
     # OUTPUT GLOBAL
-    # =========================
     print("\n=== HASIL MANUAL TF-IDF ===")
 
     print("Jumlah dokumen:", len(documents))
@@ -254,9 +234,7 @@ def main(filename, interactive=True):
     for word, score in top_words:
         print(f"{word} : {score}")
 
-    # =========================
     # INTERAKTIF
-    # =========================
     if interactive:
 
         while True:
@@ -278,9 +256,7 @@ def main(filename, interactive=True):
             )
 
 
-# =========================
 # ENTRY POINT
-# =========================
 if __name__ == "__main__":
 
     interactive = True

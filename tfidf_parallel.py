@@ -9,9 +9,7 @@ rank = comm.Get_rank()
 size = comm.Get_size()
 
 
-# =========================
 # LOAD DATA (ROOT ONLY)
-# =========================
 def load_data(filename):
 
     documents = []
@@ -39,17 +37,13 @@ def load_data(filename):
     return documents
 
 
-# =========================
 # PREPROCESSING
-# =========================
 def preprocess(text):
 
     return text.lower().split()
 
 
-# =========================
 # TERM FREQUENCY
-# =========================
 def compute_tf(doc_words):
 
     tf = {}
@@ -65,9 +59,7 @@ def compute_tf(doc_words):
     return tf
 
 
-# =========================
 # DOCUMENT FREQUENCY
-# =========================
 def compute_df(docs_words):
 
     df = {}
@@ -82,9 +74,7 @@ def compute_df(docs_words):
     return df
 
 
-# =========================
 # IDF
-# =========================
 def compute_idf(df, total_docs):
 
     idf = {}
@@ -95,9 +85,7 @@ def compute_idf(df, total_docs):
     return idf
 
 
-# =========================
 # TF-IDF
-# =========================
 def compute_tfidf(tf_list, idf):
 
     tfidf_list = []
@@ -114,9 +102,7 @@ def compute_tfidf(tf_list, idf):
     return tfidf_list
 
 
-# =========================
 # TOP WORDS GLOBAL
-# =========================
 def get_top_words(tfidf_list, top_n=10):
 
     total_score = {}
@@ -135,16 +121,12 @@ def get_top_words(tfidf_list, top_n=10):
     return sorted_words[:top_n]
 
 
-# =========================
 # MAIN
-# =========================
 def main(filename):
 
     start_time = time.time()
 
-    # =========================
     # ROOT LOAD DATA
-    # =========================
     if rank == 0:
 
         documents = load_data(filename)
@@ -162,42 +144,30 @@ def main(filename):
         chunks = None
         total_docs = None
 
-    # =========================
     # BROADCAST TOTAL DOCS
-    # =========================
     total_docs = comm.bcast(total_docs, root=0)
 
-    # =========================
     # SCATTER DATA
-    # =========================
     local_docs = comm.scatter(chunks, root=0)
 
     print(f"Process {rank} menerima {len(local_docs)} dokumen")
 
-    # =========================
     # PREPROCESSING
-    # =========================
     local_docs_words = [
         preprocess(doc)
         for doc in local_docs
     ]
 
-    # =========================
     # TF LOKAL
-    # =========================
     local_tf_list = [
         compute_tf(doc)
         for doc in local_docs_words
     ]
 
-    # =========================
     # DF LOKAL
-    # =========================
     local_df = compute_df(local_docs_words)
 
-    # =========================
     # GATHER DF
-    # =========================
     all_df = comm.gather(local_df, root=0)
 
     if rank == 0:
@@ -220,24 +190,16 @@ def main(filename):
 
         idf = None
 
-    # =========================
     # BROADCAST IDF
-    # =========================
     idf = comm.bcast(idf, root=0)
 
-    # =========================
     # TF-IDF LOKAL
-    # =========================
     local_tfidf = compute_tfidf(local_tf_list, idf)
 
-    # =========================
     # GATHER TF-IDF
-    # =========================
     all_tfidf = comm.gather(local_tfidf, root=0)
 
-    # =========================
     # OUTPUT ROOT
-    # =========================
     if rank == 0:
 
         end_time = time.time()
@@ -273,9 +235,7 @@ def main(filename):
             print(f"{word} : {score}")
 
 
-# =========================
 # ENTRY POINT
-# =========================
 if __name__ == "__main__":
 
     # ambil filename dari terminal
