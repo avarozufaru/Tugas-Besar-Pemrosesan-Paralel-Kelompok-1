@@ -81,7 +81,7 @@ Masalahnya, implementasi TF-IDF secara serial mengalami **kemacetan eksekusi ber
 
 ---
 
-## 🔬 Metodologi Penelitian
+## Metodologi Penelitian
 
 ### Konstruksi Matematis TF-IDF
 
